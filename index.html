@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Harsha Varshini S N - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f7f9fc;
+            color: #333
+        }
+        
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 230px;
+            height: 100%;
+            background: linear-gradient(180deg, #5f72bd, #9b23ea);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            text-align: center
+        }
+        
+        .profile {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            object-fit: cover;
+            margin-bottom: 10px
+        }
+        
+        .sidebar a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            margin: 8px 0;
+            transition: .3s
+        }
+        
+        .sidebar a:hover {
+            color: #ffdc73;
+            transform: scale(1.1)
+        }
+        
+        .icons a {
+            color: #fff;
+            font-size: 22px;
+            margin: 0 8px;
+            display: inline-block;
+            padding: 5px;
+            /* makes click area larger */
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .icons a:hover {
+            color: #ffdc73
+        }
+        
+        .info {
+            font-size: 14px;
+            color: #f2f2f2;
+            margin-top: 8px;
+            line-height: 1.5
+        }
+        
+        .content {
+            margin-left: 230px;
+            padding: 0 15px
+        }
+        
+        section {
+            min-height: 100vh;
+            padding: 70px 0;
+            text-align: center
+        }
+        
+        h1 {
+            color: #5f72bd;
+            margin-bottom: 15px
+        }
+        
+        h3 {
+            color: #5f72bd;
+            margin: 15px 0 8px
+        }
+        
+        p {
+            line-height: 1.7;
+            max-width: 800px;
+            margin: auto
+        }
+        /* --- Modern Home Section --- */
+        
+        #home {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #a8c0ff 0%, #3f2b96 100%);
+            color: #fff;
+            padding: 60px 50px;
+        }
+        
+        .home-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            max-width: 1000px;
+        }
+        
+        .home-text {
+            flex: 1;
+            min-width: 300px;
+            text-align: left;
+        }
+        
+        .home-text h1 {
+            font-size: 45px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .home-text h1 span {
+            color: #ffdc73;
+        }
+        
+        .home-text h3 {
+            font-weight: 500;
+            color: #dcdcdc;
+            margin-bottom: 15px;
+        }
+        
+        .home-text p {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #f0f0f0;
+            max-width: 500px;
+            margin-bottom: 25px;
+        }
+        
+        .home-buttons button {
+            background: #fff;
+            color: #3f2b96;
+            border: none;
+            border-radius: 25px;
+            padding: 10px 25px;
+            margin-right: 15px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .home-buttons button:hover {
+            background: #ffdc73;
+            color: #3f2b96;
+        }
+        
+        .home-image {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .home-image img {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: 6px solid #fff;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            z-index: 2;
+        }
+        
+        .home-circle {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            border: 3px dotted rgba(255, 255, 255, 0.5);
+            animation: rotateCircle 8s linear infinite;
+        }
+        
+        @keyframes rotateCircle {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            #home {
+                flex-direction: column;
+                text-align: center;
+            }
+            .home-container {
+                flex-direction: column;
+            }
+            .home-text {
+                text-align: center;
+            }
+        }
+        
+        .badge {
+            background: #5f72bd;
+            color: #fff;
+            border-radius: 25px;
+            padding: 7px 15px;
+            margin: 4px;
+            display: inline-block;
+            transition: .3s;
+            font-size: 14px
+        }
+        
+        .badge:hover {
+            background: #7e89e2;
+            transform: scale(1.05)
+        }
+        
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+            padding: 25px;
+            margin: 20px auto;
+            max-width: 750px;
+            text-align: left;
+            transition: .3s
+        }
+        
+        .card:hover {
+            transform: translateY(-5px)
+        }
+        
+        hr {
+            border: 0;
+            border-top: 1px solid #ccc;
+            margin: 10px 0
+        }
+        
+        @media(max-width:768px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center
+            }
+            .content {
+                margin-left: 0
+            }
+            #home h1 {
+                font-size: 30px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <div>
+            <h2>My Portfolio</h2><br>
+            <a href="#home">Home</a><br><a href="#about">About</a><br><a href="#resume">Resume</a><br>
+            <a href="#certifications">Academic Participation</a><br>
+        </div>
+        <div>
+            <div class="icons">
+                <a href="https://www.linkedin.com/in/harsha-varshini-sn/" target="_blank" title="LinkedIn" style="text-decoration:none;">🔗</a>
+                <a href="https://github.com/HarshaVarshiniSN" target="_blank" title="GitHub" style="text-decoration:none;">💻</a>
+            </div>
+            <div class="info">📞 +91 9578435442<br>harshamadhan2008@gmail.com</div>
+        </div>
+    </div>
+
+    <div class="content">
+        <section id="home">
+            <div class="home-container">
+                <div class="home-text">
+                    <h1>Hey! I am <span>Harsha Varshini S.N</span></h1>
+                    <h3>Java Developer</h3>
+                    <p>
+                        Passionate about developing efficient, scalable applications and creating user-friendly designs through clean, elegant code.
+                    </p>
+                    <div class="home-buttons">
+                        <button onclick="document.querySelector('#about').scrollIntoView({behavior:'smooth'})">Learn More</button>
+                        <button onclick="window.open('mailto:youremail@gmail.com','_blank')">Hire Me</button>
+                    </div>
+                </div>
+                <!--
+                <div class="home-image">
+                    <div class="home-circle"></div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrX66HDjMwxtoOJfAAx2uTlfftiXnpXb4GKA&s" alt="Profile">
+                </div>-->
+            </div>
+        </section>
+
+        <section id="about">
+            <h1>About Me</h1>
+            <div class="card" style="text-align:center;max-width:700px;">
+                <p>
+                    I’m pursuing <b>B.Tech in Artificial Intelligence and Data Science</b> at
+                    <b>K.S. Rangasamy College of Technology (Autonomous), Tiruchengode</b>. I enjoy learning modern technologies and building creative digital solutions that merge logic and design to solve real-world problems efficiently.
+                </p>
+            </div>
+            <h3>Technical Skills</h3>
+            <div><span class="badge">Java</span><span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">JavaScript</span><span class="badge">PHP</span><span class="badge">SQL</span><span class="badge">Python</span><span class="badge">Power BI</span></div>
+            <h3>Soft Skills</h3>
+            <div><span class="badge">Teamwork</span><span class="badge">Adaptability</span><span class="badge">Communication</span><span class="badge">Leadership</span><span class="badge">Problem Solving</span><span class="badge">Creativity</span></div>
+        </section>
+
+        <section id="resume">
+            <h1>Resume</h1>
+            <div class="card">
+                <h3>Education</h3>
+                <hr>
+                <p><b>B.Tech (AI & Data Science)</b> – K.S. Rangasamy College of Technology, Tiruchengode (Anna University)<br>Year: May 2027 (Pursuing) | <b>CGPA:</b> 8.5</p>
+                <p><b>HSC (CBSE)</b> – Senthil Public School, Salem<br>Year: March 2023 | <b>Percentage:</b> 93.6%</p>
+                <p><b>SSLC (CBSE)</b> – Senthil Public School, Salem<br>Year: March 2021 | <b>Percentage:</b> 94.2%</p>
+
+                <h3>Academic Projects</h3>
+                <hr>
+                <p><b>Bank Loan Analysis Dashboard:</b> Designed a Power BI dashboard to analyze loan trends, assess risk factors, and support data-driven decision-making.<br><b>Online Note-Taking Website:</b> Built a responsive web app using HTML, CSS,
+                    JS, PHP, and MySQL with CRUD operations and authentication.</p>
+                <h3>Internships</h3>
+                <hr>
+                <p><b>One Yes Infotech Solutions, Chennai</b> (Sep–Oct 2025)<br>Worked on AI-based data processing, visualization, and model building using Python.</p>
+                <p><b>AICTE Virtual Internship (Google AI & ML)</b><br>Explored real-world applications of Artificial Intelligence and Machine Learning for early disease detection.</p>
+                <h3>Areas of Interest</h3>
+                <hr>
+                <p>Data Analytics | Machine Learning | Web Development</p>
+                <h3>Programming Languages</h3>
+                <hr>
+                <p>Python | C | Java | HTML | CSS | JavaScript | SQL</p>
+                <h3>Other Skills</h3>
+                <hr>
+                <p>Power BI | Leadership | Adaptability | Teamwork</p>
+            </div>
+        </section>
+
+        <section id="certifications">
+            <h1>Academic Participation</h1>
+            <!---<div class="card">
+            <h4>NPTEL – The Joy of Computing using Python</h4>
+            <p>Completed with distinction, gaining strong fundamentals in Python programming and computational logic(Elite+Silver).
+            </p>
+    </div>
+    <div class="card">
+        <h4>NPTEL – Data Analytics with Python</h4>
+        <p>Gained proficiency in Python-based data analysis, data visualization, and statistical modeling techniques(Elite).</p>
+    </div>-->
+            <div class="card">
+                <h4>AWS Cloud Workshop</h4>
+                <p>Completed a 3-day AWS & DevOps hands-on workshop, gaining practical experience in VPC, S3, networking, and Linux-based cloud server management</p>
+            </div>
+            <div class="card">
+                <h4>ICSSR Seminar</h4>
+                <p>Exposure to social and emotional learning concepts through an ICSSR-sponsored national-level seminar on Empowering Students through Social and Emotional Learning: Building Resilience and Success.
+                </p>
+            </div>
+            <div class="card">
+                <h4>Smart India Hackathon</h4>
+                <p>Participated in Smart India Hackathon 2024 and gained a lot of experience
+                </p>
+            </div>
+            <div class="card">
+                <h4>Bug Sniff</h4>
+                <p>Particiated in Bug Sniff(Debug the error)technical competetion at Sri Ramakrishna College of Engineering,Perambalur.
+                </p>
+            </div>
+
+        </section>
+    </div>
+
+    <script>
+        document.querySelectorAll('.sidebar a').forEach(a => {
+            a.onclick = e => {
+                e.preventDefault();
+                document.querySelector(a.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            };
+        });
+    </script>
+</body>
+
+</html>
